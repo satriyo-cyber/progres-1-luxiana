@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXIANA — Fashion Estetik Online</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Stylesheet utama -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Badge "Segera Hadir" untuk fitur yang belum tersedia */
+    .coming-soon-badge {
+      display: inline-block;
+      font-size: .6rem;
+      background: var(--primary);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 20px;
+      letter-spacing: .05em;
+      vertical-align: middle;
+      margin-left: 4px;
+      font-weight: 600;
+    }
+    .nav-link-disabled {
+      opacity: 0.45;
+      cursor: not-allowed !important;
+      pointer-events: none;
+    }
+    /* Banner Coming Soon di hero */
+    .coming-soon-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(201,169,110,.12);
+      border: 1px solid rgba(201,169,110,.4);
+      color: var(--primary);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .45rem 1.1rem;
+      border-radius: 50px;
+      margin-bottom: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div id="loading-screen">
+  <div class="loading-logo">LUXIANA</div>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+  <div style="font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-top:.5rem">Fashion Estetik Online</div>
+</div>
+
+<!-- Efek kursor bintang -->
+<div id="cursor-stars"></div>
+<div class="cursor-glow"></div>
+
+<!-- Toast notifikasi -->
+<div id="toast-container"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo">LUX<span>IANA</span></a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a class="active">Beranda</a></li>
+      <li><a class="nav-link-disabled">Semua Produk <span class="coming-soon-badge">Soon</span></a></li>
+      <li><a class="nav-link-disabled">Kategori <span class="coming-soon-badge">Soon</span></a></li>
+      <li><a class="nav-link-disabled">Keranjang <span class="coming-soon-badge">Soon</span></a></li>
+      <li><a class="nav-link-disabled">Checkout <span class="coming-soon-badge">Soon</span></a></li>
+      <li><a class="nav-link-disabled">Tentang Kami <span class="coming-soon-badge">Soon</span></a></li>
+      <li><a class="nav-link-disabled">Kontak <span class="coming-soon-badge">Soon</span></a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i><span>Dark</span>
+      </button>
+      <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== BERANDA ===== -->
+  <section class="section active" id="sec-home">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="coming-soon-banner">
+            <i class="fas fa-sparkles" style="font-size:.7rem"></i>
+            ✨ Website sedang dalam pengembangan
+          </div>
+          <div class="hero-eyebrow">Koleksi Terbaru 2025</div>
+          <h1 class="hero-title">Fashion yang<br><em>Berbicara</em><br>Tentangmu</h1>
+          <p class="hero-desc">Temukan koleksi eksklusif kami — dari gaun mewah hingga streetwear modern. Setiap helai dirancang untuk merayakan keunikanmu.</p>
+          <div class="hero-cta">
+            <button class="btn-primary" onclick="showComingSoon()">
+              <i class="fas fa-shopping-bag"></i> Belanja Sekarang
+            </button>
+            <button class="btn-ghost" onclick="showComingSoon()">Tentang Kami</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">200+</div>
+              <div class="stat-label">Koleksi Eksklusif</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">15K+</div>
+              <div class="stat-label">Pelanggan Setia</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">4.9★</div>
+              <div class="stat-label">Rating Toko</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <img class="hero-img-main"
+              src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&q=80"
+              alt="Luxiana Fashion" onerror="this.style.display='none'">
+            <img class="hero-img-float f1"
+              src="https://images.unsplash.com/photo-1566479179817-c0b1c2ceea2c?w=300&q=80"
+              alt="" onerror="this.style.display='none'">
+            <img class="hero-img-float f2"
+              src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=300&q=80"
+              alt="" onerror="this.style.display='none'">
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Keunggulan -->
+    <div style="background:var(--bg2);padding:4.5rem 2rem;margin-top:2rem">
+      <div style="max-width:1400px;margin:0 auto">
+        <div class="section-header" style="padding:0 0 2.5rem">
+          <div class="section-eyebrow">Mengapa Kami</div>
+          <h2 class="section-title">Pengalaman Belanja <em>Terbaik</em></h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-truck"></i></div>
+            <div class="why-title">Pengiriman Cepat</div>
+            <div class="why-desc">JNE, J&T, SiCepat, POS ke seluruh Indonesia. Estimasi 1–5 hari kerja.</div>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="why-title">Garansi Original</div>
+            <div class="why-desc">100% produk original. Tidak sesuai? Refund penuh tanpa pertanyaan.</div>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-undo"></i></div>
+            <div class="why-title">Retur 7 Hari</div>
+            <div class="why-desc">Kembalikan dalam 7 hari jika tidak sesuai ekspektasi Anda.</div>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-headset"></i></div>
+            <div class="why-title">CS 24/7</div>
+            <div class="why-desc">Tim kami siap membantu kapanpun melalui WhatsApp atau email.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="products.js"></script>
+<script>
+/* ===== Minimal script untuk homepage saja ===== */
+
+/* Theme toggle */
+function initTheme() {
+  const saved = localStorage.getItem('luxiana-theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeBtn(saved);
+}
+function updateThemeBtn(theme) {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.innerHTML = theme === 'dark'
+    ? '<i class="fas fa-sun"></i><span>Light</span>'
+    : '<i class="fas fa-moon"></i><span>Dark</span>';
+}
+window.toggleTheme = function() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('luxiana-theme', next);
+  updateThemeBtn(next);
+};
+
+/* Hamburger menu */
+window.toggleMenu = function() {
+  document.getElementById('nav-links')?.classList.toggle('open');
+};
+
+/* Cursor bintang */
+function initCursor() {
+  const glows = document.querySelectorAll('.cursor-glow');
+  const stars = ['✦','✧','⋆','·','★','☆'];
+  document.addEventListener('mousemove', e => {
+    glows.forEach(g => { g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; });
+  });
+  let last = 0;
+  document.addEventListener('mousemove', e => {
+    const now = Date.now();
+    if (now - last < 80) return;
+    last = now;
+    const c = document.getElementById('cursor-stars');
+    if (!c) return;
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.textContent = stars[Math.floor(Math.random() * stars.length)];
+    s.style.left  = e.clientX + 'px';
+    s.style.top   = e.clientY + 'px';
+    s.style.color = `hsl(${38 + Math.random()*20},${60+Math.random()*30}%,${55+Math.random()*20}%)`;
+    c.appendChild(s);
+    setTimeout(() => s.remove(), 900);
+  });
+}
+
+/* Format Rupiah */
+function fmt(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
+
+/* Toast */
+window.showToast = function(type, msg) {
+  const icons = { success: 'fa-check-circle', error: 'fa-times-circle', info: 'fa-info-circle' };
+  const c = document.getElementById('toast-container');
+  if (!c) return;
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<i class="fas ${icons[type]||'fa-info-circle'} toast-icon"></i><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => {
+    t.style.opacity = '0'; t.style.transform = 'translateX(60px)';
+    t.style.transition = '.3s ease';
+    setTimeout(() => t.remove(), 300);
+  }, 3000);
+};
+
+/* Coming soon handler */
+window.showComingSoon = function() {
+  showToast('info', '🚧 Fitur ini segera hadir!');
+};
+
+/* Init */
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initCursor();
+
+  // Sembunyikan loading screen
+  setTimeout(() => {
+    const ls = document.getElementById('loading-screen');
+    if (ls) { ls.style.opacity = '0'; setTimeout(() => ls.remove(), 500); }
+  }, 1200);
+});
+</script>
+
+</body>
+</html>
